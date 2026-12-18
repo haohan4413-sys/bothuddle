@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>BotHuddle</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link id="app-styles" rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 40 40">
+      <path fill="#b4532a" d="M2 13A10 10 0 0 1 12 3h4a10 10 0 0 1 10 10v2a10 10 0 0 1-10 10H9l-6 4 1-8a11 11 0 0 1-2-8"/>
+      <path fill="#2563eb" stroke="var(--panel)" stroke-width="2" d="M15 16a11 11 0 0 1 11-10h1a11 11 0 0 1 11 11q0 5-3 8l1 7-7-4h-3a11 11 0 0 1-11-12"/>
+      <path fill="#1f6f5c" stroke="var(--panel)" stroke-width="2" d="M7 26a11 11 0 0 1 11-11h4a11 11 0 0 1 0 22h-5l-8 3 1-7q-3-3-3-7"/>
+      <path stroke="var(--panel)" stroke-width="2.9" stroke-linecap="round" d="M15 26h.1m5 0h.1m5 0h.1"/>
+    </symbol>
+    <symbol id="i-claude" viewBox="0 0 24 24">
+      <path stroke-width="2.5" d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19M8 3l8 18M3 8l18 8M3 16l18-8M16 3 8 21"/>
+    </symbol>
+    <symbol id="i-codex" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M11 2q1.4 9.5 10 10Q12.4 13 11 23 9.5 13 1 12q8.5-.5 10-10M19 1q.4 3.6 4 4-3.6.4-4 4-.4-3.6-4-4 3.6-.4 4-4"/>
+    </symbol>
+    <symbol id="i-gemini" viewBox="0 0 24 24">
+      <path stroke-width="2.6" d="M12 3c1.8 5.2 3.8 7.2 9 9-5.2 1.8-7.2 3.8-9 9-1.8-5.2-3.8-7.2-9-9 5.2-1.8 7.2-3.8 9-9Z"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path stroke-width="2.6" d="M2 17C8 17 7 5 12 5s4 12 10 12M9 18l3-5 3 5"/>
+    </symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24">
+      <rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01M9 16h6"/>
+    </symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M12 15h5"/>
+    </symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24">
+      <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 5v14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M16 4a3 3 0 0 1 4 4L8 20l-5 1 1-5zM14 6l4 4"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24">
+      <circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2m2 8 .8-3.8 6.5-6.5a1.9 1.9 0 0 1 2.7 2.7l-6.6 6.5L12 21Zm6-9 2.7 2.7"/>
+    </symbol>
+    <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6 8.5V11a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8.5M12 14v1.5"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l-1 1M18 6l1-1"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 3.4L13.5 21zM10 14 21 3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-parallel" viewBox="0 0 24 24"><path d="M6 19V5L3 8m9 11V5L9 8m9 11V5l-3 3"/></symbol>
+    <symbol id="i-sequential" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+    <symbol id="i-huddle" viewBox="0 0 24 24"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/><path d="M9.6 9.5 11 14.2M14.4 9.5 13 14.2M10 8h4"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></symbol>
+    <symbol id="i-fast-forward" viewBox="0 0 24 24"><path d="m4 6 7 6-7 6V6Zm9 0 7 6-7 6V6Z"/></symbol>
+    <symbol id="i-again" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+    <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.9 17.9 0 0 1 18 8 6 6 0 0 0 9.33 2.62M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14M1 1l22 22"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 1 1 5.66 5.66l-9.2 9.19a2 2 0 1 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3M9 10h.01M15 10h.01"/></symbol>
+  </svg>
+  <button id="scrim" aria-label="Close sidebar" hidden></button>
+  <aside id="sidebar">
+    <div class="brand">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg><span id="brand-name">BotHuddle</span>
+      <button id="close-nav" class="icon-btn mobile" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <button id="create" class="primary"><svg><use href="#i-plus"/></svg><span id="create-label">New Room</span></button>
+    <div class="side-rooms">
+      <h2 class="nav-label"><span id="rooms-label">Rooms</span> <span id="count">0</span></h2>
+      <nav id="rooms" aria-label="Rooms"></nav>
+      <div id="archived-section" hidden>
+        <button type="button" id="archived-toggle" aria-expanded="false">
+          <span class="arch-caret">▸</span>
+          <span id="archived-label">Archived</span>
+          <span id="archived-count">0</span>
+        </button>
+        <div id="archived-rooms" hidden></div>
+      </div>
+    </div>
+    <section class="side-decisions empty" id="side-decisions" aria-label="Decisions">
+      <div class="side-dec-head">
+        <h2>⚖️ <span id="dec-heading">Decisions</span> <span id="dec-count">0</span></h2>
+        <button type="button" class="side-dec-hist" id="dec-history-btn" hidden>History</button>
+      </div>
+      <div id="dec-list"></div>
+    </section>
+    <footer>
+      <button type="button" id="owner-status-btn" aria-controls="react-pop" aria-haspopup="dialog">
+        <span class="avatar owner" id="owner-avatar">B</span>
+        <span class="owner-identity"><strong id="owner-name">Boss</strong><small id="owner-side-status">🟢</small><small id="local">Localhost only</small></span>
+        <span aria-hidden="true">⌃</span>
+      </button>
+      <span class="light" id="connection"></span>
+    </footer>
+  </aside>
+  <main>
+    <header>
+      <div class="header-row">
+        <button class="icon-btn mobile" id="menu" aria-controls="sidebar"><svg><use href="#i-menu"/></svg><span id="menu-dec" class="room-dec" hidden></span></button>
+        <h1 id="title">New Room</h1>
+        <button class="icon-btn" id="rename"><svg><use href="#i-pen"/></svg></button>
+        <div class="segment" id="effort" role="group" hidden>
+          <span class="seg-label" id="effort-label">Effort</span>
+          <div id="effort-buttons" class="seg-group"></div>
+        </div>
+        <button class="lang-btn" id="lang-btn" type="button" title="Switch language / 切换中英文">中文</button>
+        <button class="icon-btn" id="alert-btn">
+          <svg class="bell-on"><use href="#i-bell"/></svg><svg class="bell-off"><use href="#i-bell-off"/></svg>
+        </button>
+        <button class="icon-btn" id="theme">
+          <svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+      <div class="members">
+        <button type="button" id="member-profiles" aria-haspopup="dialog" aria-controls="profile-dialog" disabled>
+          <svg aria-hidden="true"><use href="#i-profile"/></svg><span id="member-profiles-label">Member profiles</span>
+        </button>
+        <div id="members-list" class="members-list"></div>
+        <div class="segment write-seg" id="write-mode" role="group" hidden>
+          <span class="seg-label" id="write-mode-label">Write Mode</span>
+          <button data-write-mode="readonly" aria-pressed="true" id="btn-readonly">Read-only</button>
+          <button data-write-mode="write" aria-pressed="false" id="btn-write">Sandbox Write</button>
+        </div>
+        <div class="segment relay-seg" id="relays" role="group">
+          <span class="seg-label" id="relays-label">Relays</span>
+          <button data-relays="0" aria-pressed="false" id="btn-relays-0">Off</button>
+          <button data-relays="3" aria-pressed="true" id="btn-relays-3">3</button>
+          <button data-relays="6" aria-pressed="false" id="btn-relays-6">6</button>
+        </div>
+        <span id="network" role="status"></span>
+      </div>
+      <div id="fork-banner" class="room-banner fork-banner" hidden>
+        <span id="fork-banner-text"></span>
+        <button type="button" id="fork-source-btn"></button>
+      </div>
+      <div id="archived-banner" class="room-banner archived-banner" hidden>
+        <span id="archived-banner-text"></span>
+        <button type="button" id="unarchive-banner-btn"></button>
+      </div>
+      <div id="desk-warning" role="alert" hidden>
+        <div id="desk-warning-text"></div>
+        <button type="button" id="desk-warning-toggle" aria-expanded="true" aria-controls="desk-warning-details">Hide</button>
+        <div id="desk-warning-details"></div>
+      </div>
+    </header>
+
+    <section id="timeline" aria-label="Messages" tabindex="0">
+      <div id="empty">
+        <svg class="illustration" viewBox="0 0 230 118" aria-hidden="true">
+          <ellipse cx="115" cy="108" rx="80" ry="4" fill="currentColor" opacity=".06"/>
+          <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none">
+            <path opacity=".5" d="M15 42h8m-4-4v8m191 31h7m-3.5-3.5v7M70 18l-4-6m-3 11-6-2m119-3 4-5"/>
+            <g transform="rotate(-10 60 66)">
+              <path fill="#fbede3" stroke="#b4532a" d="M23 61a27 27 0 0 1 27-27h15a27 27 0 0 1 0 54H45L29 96l3-15a27 27 0 0 1-9-20Z"/>
+              <use href="#i-claude" x="43" y="47" width="28" height="28" color="#b4532a"/>
+            </g>
+            <g transform="rotate(10 170 64)">
+              <path fill="#e7efff" stroke="#2563eb" d="M207 61a27 27 0 0 0-27-27h-15a27 27 0 0 0 0 54h20l16 8-3-15a27 27 0 0 0 9-20Z"/>
+              <use href="#i-spark" x="157" y="47" width="30" height="30" color="#2563eb"/>
+            </g>
+            <path fill="#e0f0e9" stroke="#1f6f5c" d="M73 41a31 31 0 0 1 31-31h22a31 31 0 0 1 0 62h-4l-11 15-3-15h-4a31 31 0 0 1-31-31Z"/>
+            <use href="#i-codex" x="98" y="24" width="34" height="34" color="#1f6f5c"/>
+          </g>
+        </svg>
+        <h2 id="empty-heading">What shall we debate today?</h2>
+        <p id="empty-sub"></p>
+      </div>
+      <div class="column" id="history" role="log" aria-live="polite"></div>
+      <div class="column" id="thinking"></div>
+    </section>
+
+    <section id="dock" aria-label="Composer">
+      <button id="latest" hidden><svg><use href="#i-down"/></svg><span id="latest-label">Latest</span></button>
+      <div class="column">
+        <div id="huddle-bar" hidden>
+          <div class="huddle-head">
+            <div id="huddle-steps" class="huddle-steps"></div>
+            <div id="huddle-turns" class="huddle-turns"></div>
+          </div>
+          <div id="huddle-constraints-wrap" hidden>
+            <div id="huddle-constraints" class="huddle-constraints"></div>
+            <form id="constraint-form" class="constraint-form">
+              <input id="constraint-input" maxlength="2000" autocomplete="off">
+              <button type="submit" id="constraint-add-btn">+ Add</button>
+            </form>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="critique-next" hidden><svg><use href="#i-sequential"/></svg><span id="critique-next-label">Switch to Critique</span></button>
+          <button id="sequential-next" hidden><svg><use href="#i-again"/></svg><span id="seq-next-label">Debate 1 more round</span></button>
+          <button id="parallel-next" hidden><svg><use href="#i-parallel"/></svg><span id="par-next-label">Parallel 1 more round</span></button>
+          <button id="synthesize-early" hidden><svg><use href="#i-fast-forward"/></svg><span id="synth-early-label">Synthesize Early</span></button>
+          <button id="stop" hidden><svg><use href="#i-stop"/></svg><span id="stop-label">Stop round</span></button>
+          <span id="progress"></span>
+          <button id="open-active-thread" hidden>View thread ›</button>
+          <button id="export" disabled><svg><use href="#i-download"/></svg><span id="export-label">Export MD</span></button>
+        </div>
+        <div id="queue-strip" hidden></div>
+        <form id="composer">
+          <div id="quote-bar" class="quote-bar" hidden>
+            <span id="quote-text"></span>
+            <button type="button" id="quote-clear" class="quote-clear" aria-label="Clear quote">×</button>
+          </div>
+          <div id="targets" role="group"></div>
+          <div id="pending-files" hidden></div>
+          <textarea rows="2" id="input" maxlength="100000"></textarea>
+          <div class="controls">
+            <input id="file-input" type="file" accept="image/*,video/*,audio/*" multiple hidden>
+            <button type="button" class="icon-btn media-btn" id="attach-btn"><svg><use href="#i-clip"/></svg></button>
+            <button type="button" class="icon-btn media-btn" id="record-btn"><svg><use href="#i-mic"/></svg><span id="record-timer" hidden>0:00</span></button>
+            <div class="segment" id="mode" role="group">
+              <button type="button" data-mode="parallel" aria-pressed="true"><svg><use href="#i-parallel"/></svg><span id="mode-parallel-label">Parallel</span></button>
+              <button type="button" data-mode="sequential" aria-pressed="false"><svg><use href="#i-sequential"/></svg><span id="mode-sequential-label">Sequential</span></button>
+              <button type="button" data-mode="huddle" aria-pressed="false"><svg><use href="#i-huddle"/></svg><span id="mode-huddle-label">Huddle once</span></button>
+            </div>
+            <div class="segment" id="active-send-mode" role="group" hidden>
+              <button type="button" data-send-mode="queue" aria-pressed="true" id="send-mode-queue">Queue</button>
+              <button type="button" data-send-mode="interject" aria-pressed="false" id="send-mode-interject">Interject</button>
+            </div>
+            <span class="key-hint" id="key-hint"></span>
+            <button class="primary" id="send" type="submit" disabled><span id="send-label">Send</span><svg><use href="#i-send"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <button id="thread-scrim" type="button" hidden></button>
+  <aside id="thread-panel" aria-labelledby="thread-title" hidden>
+    <div class="thread-heading">
+      <h2 id="thread-title" tabindex="-1">💬 Thread</h2>
+      <span id="thread-count"></span>
+      <button type="button" id="thread-locate">Locate root</button>
+      <button type="button" id="thread-close" class="icon-btn"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <section id="thread-timeline" tabindex="0">
+      <div id="thread-root"></div>
+      <div class="thread-divider" id="thread-divider">Replies</div>
+      <p id="thread-empty"></p>
+      <div id="thread-history" role="log" aria-live="polite"></div>
+      <div id="thread-thinking"></div>
+    </section>
+    <section id="thread-dock">
+      <div class="thread-actions">
+        <button type="button" id="thread-sequential-next"><svg><use href="#i-again"/></svg><span id="t-seq-label">Debate</span></button>
+        <button type="button" id="thread-parallel-next"><svg><use href="#i-parallel"/></svg><span id="t-par-label">Parallel</span></button>
+        <span id="thread-progress"></span>
+        <button type="button" id="thread-latest" hidden><svg><use href="#i-down"/></svg><span id="thread-latest-label">Latest</span></button>
+        <button type="button" id="thread-stop" hidden>Stop</button>
+      </div>
+      <form id="thread-composer">
+        <div id="thread-quote-bar" class="quote-bar" hidden>
+          <span id="thread-quote-text"></span>
+          <button type="button" id="thread-quote-clear" class="quote-clear" aria-label="Clear quote">×</button>
+        </div>
+        <div id="thread-targets" role="group"></div>
+        <div id="thread-files" hidden></div>
+        <textarea rows="3" id="thread-input" maxlength="100000"></textarea>
+        <div class="thread-sync-row">
+          <label><input id="thread-sync" type="checkbox"> <span id="thread-sync-label">📌 Pin summary</span></label>
+          <small id="thread-audience"></small>
+        </div>
+        <div class="controls">
+          <input type="file" id="thread-file-input" accept="image/*,video/*,audio/*" multiple hidden>
+          <button type="button" class="icon-btn media-btn" id="thread-attach"><svg><use href="#i-clip"/></svg></button>
+          <div class="segment" id="thread-mode-seg" role="group">
+            <button type="button" data-thread-mode="parallel" aria-pressed="true" id="t-mode-par">Parallel</button>
+            <button type="button" data-thread-mode="sequential" aria-pressed="false" id="t-mode-seq">Sequential</button>
+            <button type="button" data-thread-mode="huddle" aria-pressed="false" id="t-mode-hud">Huddle once</button>
+          </div>
+          <div class="segment" id="thread-send-mode" role="group" hidden>
+            <button type="button" data-thread-send-mode="queue" aria-pressed="true" id="t-send-queue">Queue</button>
+            <button type="button" data-thread-send-mode="interject" aria-pressed="false" id="t-send-interject">Interject</button>
+          </div>
+          <button id="thread-send" class="primary" type="submit" disabled><span id="thread-send-label">Send</span><svg><use href="#i-send"/></svg></button>
+        </div>
+      </form>
+    </section>
+  </aside>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="title-form">
+      <h2 id="editor-title">Create Room</h2>
+      <label for="title-input" id="topic-name-label">Room title</label>
+      <input id="title-input" maxlength="100" required autocomplete="off">
+      <div class="dialog-actions">
+        <button type="button" data-dismiss id="editor-cancel">Cancel</button>
+        <button class="primary" id="save">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="fork-dialog" aria-labelledby="fork-dialog-title">
+    <form id="fork-form">
+      <h2 id="fork-dialog-title">Fork Room</h2>
+      <p id="fork-dialog-desc" class="dialog-desc"></p>
+      <label for="fork-title-input" id="fork-title-label">New room title</label>
+      <input id="fork-title-input" maxlength="100" required autocomplete="off">
+      <div class="dialog-actions">
+        <button type="button" data-dismiss id="fork-cancel">Cancel</button>
+        <button class="primary" id="fork-submit">Create Fork</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-dialog-title">
+    <h2 id="delete-dialog-title">Delete Room</h2>
+    <p id="delete-dialog-desc" class="dialog-desc"></p>
+    <div class="dialog-actions">
+      <button type="button" data-dismiss id="delete-cancel">Cancel</button>
+      <button type="button" class="danger-primary" id="delete-confirm">Delete</button>
+    </div>
+  </dialog>
+
+  <dialog id="exported" aria-labelledby="export-title">
+    <h2 id="export-title">Exported Markdown</h2>
+    <p id="path"></p>
+    <textarea id="preview" readonly></textarea>
+    <div class="dialog-actions">
+      <button id="copy-path">Copy path</button>
+      <button class="primary" data-dismiss id="export-done">Done</button>
+    </div>
+  </dialog>
+  <div id="drop-zone" hidden><p id="drop-hint"></p></div>
+  <dialog id="lightbox" aria-label="Image preview">
+    <div class="lb-head">
+      <span id="lb-name"></span>
+      <div class="lb-tools">
+        <a id="lb-download" class="lb-btn" download>Download</a>
+        <button type="button" class="icon-btn" id="lb-close"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div class="lb-stage"><img id="lb-img" alt="Preview"></div>
+  </dialog>
+  <dialog id="decision-modal" aria-labelledby="dm-title">
+    <div class="dm-head">
+      <span class="dec-proposer" id="dm-proposer"></span>
+      <h2 id="dm-title">Decision</h2>
+      <button type="button" class="icon-btn" data-dismiss><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dm-meta" id="dm-meta"></div>
+    <p class="dm-detail" id="dm-detail"></p>
+    <div id="dm-res" class="dec-res" hidden></div>
+    <div id="dm-controls">
+      <label id="dm-note-label" for="dm-note"></label>
+      <input id="dm-note" maxlength="500">
+      <label class="dec-notify dm-notify-row" id="dm-notify-row">
+        <input type="checkbox" id="dm-notify" checked>
+        <span id="dm-notify-label"></span>
+      </label>
+      <div class="dm-actions" id="dm-options"></div>
+    </div>
+  </dialog>
+  <dialog id="profile-dialog" aria-labelledby="profile-dialog-title">
+    <div class="profile-heading">
+      <h2 id="profile-dialog-title">Member profiles</h2>
+      <button id="profile-close" type="button" class="icon-btn" data-dismiss aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="profile-picker" hidden>
+      <p id="profile-picker-hint" class="dialog-desc"></p>
+      <div id="profile-picker-list"></div>
+    </div>
+    <form id="profile-form" hidden>
+      <div id="profile-meta" class="profile-meta" hidden></div>
+      <div class="profile-grid">
+        <div class="profile-field">
+          <label for="profile-name" id="profile-name-label">Display Name</label>
+          <input id="profile-name" maxlength="40" required autocomplete="off">
+        </div>
+        <div class="profile-field">
+          <label for="profile-short" id="profile-short-label">Short Name</label>
+          <input id="profile-short" maxlength="24" autocomplete="off">
+        </div>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-field">
+          <label for="profile-avatar" id="profile-avatar-label">Avatar (emoji / 1-2 chars)</label>
+          <input id="profile-avatar" maxlength="8" autocomplete="off">
+        </div>
+        <div class="profile-field" id="profile-role-field">
+          <label for="profile-role" id="profile-role-label">Role</label>
+          <input id="profile-role" maxlength="32" autocomplete="off">
+        </div>
+      </div>
+      <div class="profile-field">
+        <label for="profile-aliases" id="profile-aliases-label">@ Mention Aliases</label>
+        <input id="profile-aliases" maxlength="160" autocomplete="off">
+      </div>
+      <div class="profile-field" id="profile-color-field">
+        <label id="profile-color-label">Badge Color</label>
+        <div id="profile-swatches" class="profile-swatches" role="radiogroup" aria-labelledby="profile-color-label"></div>
+      </div>
+      <p id="profile-note" class="profile-note"></p>
+      <div class="dialog-actions">
+        <button type="button" id="profile-cancel">Cancel</button>
+        <button class="primary" id="profile-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="mention-menu" class="mention-menu" role="listbox" hidden></div>
+  <div id="react-pop" role="dialog" hidden></div>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

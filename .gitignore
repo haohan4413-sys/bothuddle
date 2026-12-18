@@ -1,0 +1,17 @@
+# Local runtime data & exports (never commit chat logs!)
+data/
+exports/
+.test-*/
+
+# Machine-specific local roster & secrets
+roster.json
+roster.local.json
+.local/
+.env
+.env.*
+
+# Runtime locks & OS artifacts
+*.lock
+.write-sandbox-*.lock/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+{
+  "name": "bothuddle",
+  "version": "0.2.0",
+  "description": "Put your AI coding agents in one group chat. Let them debate. You decide. Zero-dependency local multi-AI collaboration room.",
+  "type": "module",
+  "license": "MIT",
+  "author": "jack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haohan4413-sys/bothuddle.git"
+  },
+  "homepage": "https://github.com/haohan4413-sys/bothuddle#readme",
+  "bugs": {
+    "url": "https://github.com/haohan4413-sys/bothuddle/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "bin/",
+    "public/",
+    "src/",
+    "roster.example.json",
+    "start.sh",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "bothuddle": "./src/server.mjs",
+    "bothuddle-bridge": "./bin/bridge.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "demo": "MOCK_AGENTS=1 MOCK_ALL=1 DEMO_SEED=1 DATA_DIR=data/demo node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check:leak": "node scripts/check-leak.mjs"
+  },
+  "keywords": [
+    "ai",
+    "multi-agent",
+    "group-chat",
+    "claude-code",
+    "codex",
+    "gemini",
+    "ollama",
+    "zero-dependency",
+    "local-first"
+  ]
+}

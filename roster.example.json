@@ -1,0 +1,43 @@
+{
+  "appName": "BotHuddle",
+  "owner": {
+    "name": "Boss",
+    "shortName": "Boss",
+    "aliases": ["boss", "owner", "you", "老板"]
+  },
+  "agents": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "shortName": "Claude",
+      "role": "Architect",
+      "aliases": ["claude", "c", "cl", "克劳德"],
+      "driver": "claude-cli",
+      "icon": "claude",
+      "color": "terracotta",
+      "effort": "high"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "shortName": "Codex",
+      "role": "Code Sandbox",
+      "aliases": ["codex", "gpt", "openai"],
+      "driver": "codex-cli",
+      "icon": "codex",
+      "color": "emerald",
+      "canWrite": true,
+      "writableRoot": "./sandbox"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "shortName": "Gemini",
+      "role": "Reviewer",
+      "aliases": ["gemini", "g"],
+      "driver": "gemini-cli",
+      "icon": "gemini",
+      "color": "cobalt"
+    }
+  ]
+}
